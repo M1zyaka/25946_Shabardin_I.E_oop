@@ -64,7 +64,7 @@ int main()
     }
 
     // for с итераторами
-    for (auto it = l.begin(); it != l.end(); ++it)
+    for (typename std::list<T1>::iterator it = l.begin(); it != l.end(); ++it)
     {
         l_plain.push_back(first::average<T1, T2>(*it, b));
         l_modified.push_back(second::average<T1, T2>(*it, b));
@@ -81,9 +81,9 @@ int main()
 
     // Формируем все строки таблицы одним циклом.
     std::vector<std::string> rows;
-    auto l_it = l.begin();
-    auto v_plain_it = v_plain.begin();
-    auto v_modified_it = v_modified.begin();
+    typename std::list<T1>::iterator l_it = l.begin();
+    typename std::list<T2>::iterator v_plain_it = v_plain.begin();
+    typename std::list<T2>::iterator v_modified_it = v_modified.begin();
 
     for (std::size_t i = 0; i < M; ++i)
     {
@@ -126,19 +126,11 @@ int main()
     }
 
     std::ofstream file("result.md");
-    if (!file)
-    {
-        std::cerr << "Cannot open result.md\n";
-        return 1;
-    }
-
+    
+    
     file << markdown.str();
     file.close();
-    if (!file)
-    {
-        std::cerr << "Cannot write result.md\n";
-        return 1;
-    }
+    
 
     std::cout << markdown.str();
     return 0;
