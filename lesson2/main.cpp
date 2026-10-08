@@ -9,9 +9,9 @@ int main()
     std::cin >> a >> b;
     std::cin >> a_fl >> b_fl;
 
-    std::cout << first::average(a,b) << " no rand\n";
-    std::cout << first::average(a_fl, b_fl) << " no rand, double\n";
+    std::cout << first::average<int,double>(a,b) << " no rand int -> double\n";
+    std::cout << second::average<int,double>(a,b) << " rand int -> double\n\n";
 
-    std::cout << second::average(a,b) << " rand\n";
-    std::cout << second::average(a_fl, b_fl) << " rand, double\n";
+    std::cout << first::average<double,int>(a_fl, b_fl) << " no rand, double -> int\n";
+    std::cout << second::average<double,int>(a_fl, b_fl) << " rand, double -> int\n";
 }
