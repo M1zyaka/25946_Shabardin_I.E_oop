@@ -25,21 +25,29 @@ TEST(Average, RandomIntegers) {
     }
 }
 
-// 5.V. При T1=int среднее усекается до прибавления случайного числа.
+// 5.V. При T2=double дробная часть сохраняется и для целых аргументов.
 TEST(Average, RandomTypeConversion) {
     for (int i = 0; i < 100; ++i) {
         double result = second::average<int, double>(2, 5);
-        EXPECT_GE(result, 3.0);
-        EXPECT_LE(result, 1003.0);
-        EXPECT_DOUBLE_EQ(result, static_cast<int>(result));
+        EXPECT_GE(result, 3.5);
+        EXPECT_LE(result, 1003.5);
+        double addition = result - 3.5;
+        EXPECT_DOUBLE_EQ(addition, static_cast<int>(addition));
 
+        double negative = second::average<int, double>(-2, -5);
+        EXPECT_GE(negative, -3.5);
+        EXPECT_LE(negative, 996.5);
+        double negative_addition = negative + 3.5;
+        EXPECT_DOUBLE_EQ(negative_addition, static_cast<int>(negative_addition));
+
+        // При T2=int среднее 4.5 усекается до 4 перед случайной прибавкой.
         int integer = second::average<double, int>(2.5, 6.5);
         EXPECT_GE(integer, 4);
         EXPECT_LE(integer, 1004);
     }
 }
 
-// 5.V. При T1=double случайная целая прибавка сохраняет дробную часть.
+// 5.V. При T2=double случайная целая прибавка сохраняет дробную часть.
 TEST(Average, RandomDoubles) {
     for (int i = 0; i < 100; ++i) {
         double result = second::average<double, double>(2.5, 6.5);

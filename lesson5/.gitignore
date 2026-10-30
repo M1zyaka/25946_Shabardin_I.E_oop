@@ -1,2 +1,3 @@
-build/
-build-no-tests/
+# Каталоги сборки в корне и внутри каждого уровня.
+build*/
+cmake-build*/
