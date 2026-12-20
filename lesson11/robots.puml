@@ -1,0 +1,60 @@
+@startuml
+hide circle
+hide empty fields
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+title 11.II. Иерархия классов роботов
+
+class QuadrupedRobot {
+    - {static} unsigned liveCount
+    - {static} std::string nameclass
+    - const std::string id
+    - std::string name
+    - int batteryLevel
+    - std::string currentCommand
+    - double distanceToday
+    - double* distanceHistory
+    --
+    - {static} std::string generateId()
+    - void normalize()
+    + QuadrupedRobot()
+    + QuadrupedRobot(std::string name, int batteryLevel)
+    + QuadrupedRobot(const QuadrupedRobot& other)
+    + QuadrupedRobot(QuadrupedRobot&& other)
+    + ~QuadrupedRobot()
+    + QuadrupedRobot& operator=(const QuadrupedRobot& other)
+    + QuadrupedRobot& operator=(QuadrupedRobot&& other)
+    + std::string getName() const
+    + int getBattery() const
+    + std::string Getid() const
+    + std::string getCommand() const
+    + double getDistance() const
+    + double getHistory(int index) const
+    + void setName(std::string NewName)
+    + void setBattery(int battery)
+}
+
+class CargoRobot {
+    - double cargoWeight
+    --
+    + CargoRobot(const std::string& name, int batteryLevel, double cargoWeight)
+    + double getCargoWeight() const
+}
+
+class AutonomousRobot {
+    - double autonomousRange
+    --
+    + AutonomousRobot(const std::string& name, int batteryLevel, double autonomousRange)
+    + double getAutonomousRange() const
+}
+
+class AutonomousCargoRobot {
+    + AutonomousCargoRobot(const std::string& name, int batteryLevel, double cargoWeight, double autonomousRange)
+}
+
+QuadrupedRobot <|-- CargoRobot : public virtual
+QuadrupedRobot <|-- AutonomousRobot : public virtual
+CargoRobot <|-- AutonomousCargoRobot : public
+AutonomousRobot <|-- AutonomousCargoRobot : public
+@enduml
